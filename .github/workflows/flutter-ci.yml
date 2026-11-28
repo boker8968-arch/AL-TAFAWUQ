@@ -38,13 +38,32 @@ jobs:
       - name: Test
         run: flutter test
 
-      - name: Build Android ARM64 release APK
+      - name: Build Android ARM64 release APK (unsigned pilot output)
         run: flutter build apk --release --target-platform android-arm64
 
-      - name: Upload Android ARM64 release APK
+      - name: Upload Android ARM64 release APK (not for installation)
         uses: actions/upload-artifact@v4
         with:
-          name: al-tafawuq-android-arm64-release-apk
+          name: al-tafawuq-android-arm64-release-unsigned
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
           retention-days: 7
+
+      - name: Build Android ARM64 debug APK (installable test build)
+        run: flutter build apk --debug --target-platform android-arm64
+
+      - name: Verify debug APK signature
+        shell: bash
+        run: |
+          APK="build/app/outputs/flutter-apk/app-debug.apk"
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -n 1)"
+          test -n "$APKSIGNER"
+          "$APKSIGNER" verify --verbose --print-certs "$APK"
+
+      - name: Upload installable Android ARM64 debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: al-tafawuq-android-arm64-debug-installable
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
