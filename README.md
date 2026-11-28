@@ -52,3 +52,8 @@
 ## سياسة المساهمات والتغييرات
 
 تُراجع التغييرات قبل دمجها، ولا تُضاف خدمات أو تكاليف مدفوعة دون موافقة صريحة من مالك المشروع.
+
+
+## Pilot Android build distribution
+
+The CI pipeline publishes a tagged GitHub prerelease for successful ARM64 debug builds. This is an installable pilot build for evaluation only, not a production-signed release. CI-generated debug signing keys may differ between builds, so a later pilot build may require uninstalling the earlier one before installation. A permanent production release requires a separately managed signing key.
